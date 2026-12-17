@@ -1,8 +1,9 @@
 # socks5-udp-checker
 
 [![CI](https://github.com/voltYazilim/socks5-udp-checker/actions/workflows/ci.yml/badge.svg)](https://github.com/voltYazilim/socks5-udp-checker/actions/workflows/ci.yml)
+[![PyPI version](https://img.shields.io/pypi/v/socks5-udp-checker.svg)](https://pypi.org/project/socks5-udp-checker/)
 [![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue.svg)](https://www.python.org/downloads/)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](https://github.com/voltYazilim/socks5-udp-checker/blob/main/LICENSE)
 
 **Zero-dependency Python CLI & library to verify real RFC 1928 SOCKS5 `UDP ASSOCIATE` support** — testing **WebRTC STUN (`:19302`)**, **QUIC/HTTP3 (`:443`)**, and **UDP DNS (`:53`)** alongside TCP exit IP and latency.
 
@@ -27,15 +28,21 @@ Many proxy providers advertise "SOCKS5" while silently returning `REP=0x07 (comm
 Zero external packages required (100% Python standard library):
 
 ```bash
-git clone https://github.com/voltYazilim/socks5-udp-checker.git
-cd socks5-udp-checker
-pip install -e .
+pip install socks5-udp-checker
 
 # Check a single proxy (supports socks5://, socks5h://, user:pass@host:port, host:port:user:pass)
 socks5-udp-check "socks5://USER-type-residential-country-us:PASS@p1.hasproxy.com:11000"
 
 # Batch check from file + export JSON
 socks5-udp-check -f proxies.txt -c 20 --json
+```
+
+Or install directly from source:
+
+```bash
+git clone https://github.com/voltYazilim/socks5-udp-checker.git
+cd socks5-udp-checker
+pip install -e .
 ```
 
 ### Example Output
